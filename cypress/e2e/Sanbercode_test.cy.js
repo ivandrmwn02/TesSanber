@@ -13,6 +13,7 @@ describe ("Verifikasi fungsi Login" , () => {
        cy.get('[data-test="login-button"]').click()
        cy.get('[data-test="error"]').should('include.text' ,'Epic sadface')
        //cy.url().should("not.include", "inventory")
+       //hai
     })
 })
 
