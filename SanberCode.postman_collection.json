@@ -1,0 +1,2846 @@
+{
+  "info": {
+    "_postman_id": "7dcf8bb3-1a99-4d31-9f3b-3e0df646ed5b",
+    "name": "SanberCode",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "46157410"
+  },
+  "item": [
+    {
+      "name": "Get List User",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code 200\", () => pm.response.to.have.status(200));\r\npm.test(\"Response time < 1000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(1000));\r\npm.test(\"Body mengandung string 'data'\", () => pm.expect(pm.response.text()).to.include(\"data\"));\r\n// tambahan\r\npm.test(\"data adalah array & tidak kosong\", () => {\r\n  const json = pm.response.json();\r\n  pm.expect(json.data).to.be.an(\"array\").that.is.not.empty;\r\n});\r\npm.test(\"Content-Type JSON\", () => pm.response.to.be.json);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/users?page=2",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "users"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "2"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Get List User",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://reqres.in/api/users?page=2",
+              "protocol": "https",
+              "host": [
+                "reqres",
+                "in"
+              ],
+              "path": [
+                "api",
+                "users"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": ":status",
+              "value": "200"
+            },
+            {
+              "key": "date",
+              "value": "Fri, 20 Nov 2026 15:13:25 GMT"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "access-control-allow-origin",
+              "value": "*"
+            },
+            {
+              "key": "access-control-expose-headers",
+              "value": "Retry-After,X-Request-ID,Link,X-Total-Count,RateLimit-Limit,RateLimit-Remaining,RateLimit-Reset,RateLimit-Policy,X-RateLimit-Limit,X-RateLimit-Remaining,X-RateLimit-Reset"
+            },
+            {
+              "key": "cache-control",
+              "value": "public, max-age=30"
+            },
+            {
+              "key": "cdn-cache-control",
+              "value": "no-store"
+            },
+            {
+              "key": "cross-origin-opener-policy",
+              "value": "same-origin"
+            },
+            {
+              "key": "cross-origin-resource-policy",
+              "value": "cross-origin"
+            },
+            {
+              "key": "etag",
+              "value": "W/\"66c-vsLbqIDuK3kjpRZ9JQg8BriK9rY\""
+            },
+            {
+              "key": "link",
+              "value": "<https://reqres.in/openapi.json>; rel=\"service-desc\", <https://reqres.in/docs>; rel=\"service-doc\", <https://reqres.in/api/users?page=1>; rel=\"first\", <https://reqres.in/api/users?page=1>; rel=\"prev\", <https://reqres.in/api/users?page=2>; rel=\"last\""
+            },
+            {
+              "key": "nel",
+              "value": "{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}"
+            },
+            {
+              "key": "origin-agent-cluster",
+              "value": "?1"
+            },
+            {
+              "key": "ratelimit-limit",
+              "value": "20"
+            },
+            {
+              "key": "ratelimit-policy",
+              "value": "20;w=60"
+            },
+            {
+              "key": "ratelimit-remaining",
+              "value": "19"
+            },
+            {
+              "key": "ratelimit-reset",
+              "value": "60"
+            },
+            {
+              "key": "referrer-policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "report-to",
+              "value": "{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=%2FUk2vgHTGaspS8ytIT4xSEqrmUmLtEwAqmPvW041CXE%3D\\u0026sid=c4c9725f-1ab0-44d8-820f-430df2718e11\\u0026ts=1795187605\"}],\"max_age\":3600}"
+            },
+            {
+              "key": "reporting-endpoints",
+              "value": "heroku-nel=\"https://nel.heroku.com/reports?s=%2FUk2vgHTGaspS8ytIT4xSEqrmUmLtEwAqmPvW041CXE%3D&sid=c4c9725f-1ab0-44d8-820f-430df2718e11&ts=1795187605\""
+            },
+            {
+              "key": "server",
+              "value": "cloudflare"
+            },
+            {
+              "key": "strict-transport-security",
+              "value": "max-age=31536000; includeSubDomains"
+            },
+            {
+              "key": "via",
+              "value": "1.1 heroku-router"
+            },
+            {
+              "key": "x-content-type-options",
+              "value": "nosniff"
+            },
+            {
+              "key": "x-dns-prefetch-control",
+              "value": "off"
+            },
+            {
+              "key": "x-download-options",
+              "value": "noopen"
+            },
+            {
+              "key": "x-frame-options",
+              "value": "DENY"
+            },
+            {
+              "key": "x-permitted-cross-domain-policies",
+              "value": "none"
+            },
+            {
+              "key": "x-powered-by",
+              "value": "ReqRes.in - Deploy backends in 30 seconds"
+            },
+            {
+              "key": "x-ratelimit-limit",
+              "value": "250"
+            },
+            {
+              "key": "x-ratelimit-remaining",
+              "value": "228"
+            },
+            {
+              "key": "x-ratelimit-reset",
+              "value": "1795219200"
+            },
+            {
+              "key": "x-reqres-docs",
+              "value": "https://reqres.in"
+            },
+            {
+              "key": "x-reqres-message",
+              "value": "This API is powered by ReqRes. Deploy your own backend in 30 seconds!"
+            },
+            {
+              "key": "x-reqres-templates",
+              "value": "https://app.reqres.in/templates"
+            },
+            {
+              "key": "x-reqres-tip",
+              "value": "Create your own backend with persistent data - app.reqres.in/dashboard"
+            },
+            {
+              "key": "x-reqres-upgrade",
+              "value": "https://app.reqres.in/upgrade"
+            },
+            {
+              "key": "x-request-id",
+              "value": "42c2f233-edcb-6b6d-9457-b049fb026f70"
+            },
+            {
+              "key": "x-robots-tag",
+              "value": "noindex, nofollow"
+            },
+            {
+              "key": "x-total-count",
+              "value": "12"
+            },
+            {
+              "key": "x-xss-protection",
+              "value": "0"
+            },
+            {
+              "key": "cf-cache-status",
+              "value": "BYPASS"
+            },
+            {
+              "key": "content-encoding",
+              "value": "br"
+            },
+            {
+              "key": "cf-ray",
+              "value": "a5d866053e7739b7-SIN"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"page\": 2,\n  \"per_page\": 6,\n  \"total\": 12,\n  \"total_pages\": 2,\n  \"data\": [\n    {\n      \"id\": 7,\n      \"email\": \"michael.lawson@reqres.in\",\n      \"first_name\": \"Michael\",\n      \"last_name\": \"Lawson\",\n      \"avatar\": \"https://reqres.in/img/faces/7-image.jpg\"\n    },\n    {\n      \"id\": 8,\n      \"email\": \"lindsay.ferguson@reqres.in\",\n      \"first_name\": \"Lindsay\",\n      \"last_name\": \"Ferguson\",\n      \"avatar\": \"https://reqres.in/img/faces/8-image.jpg\"\n    },\n    {\n      \"id\": 9,\n      \"email\": \"tobias.funke@reqres.in\",\n      \"first_name\": \"Tobias\",\n      \"last_name\": \"Funke\",\n      \"avatar\": \"https://reqres.in/img/faces/9-image.jpg\"\n    },\n    {\n      \"id\": 10,\n      \"email\": \"byron.fields@reqres.in\",\n      \"first_name\": \"Byron\",\n      \"last_name\": \"Fields\",\n      \"avatar\": \"https://reqres.in/img/faces/10-image.jpg\"\n    },\n    {\n      \"id\": 11,\n      \"email\": \"george.edwards@reqres.in\",\n      \"first_name\": \"George\",\n      \"last_name\": \"Edwards\",\n      \"avatar\": \"https://reqres.in/img/faces/11-image.jpg\"\n    },\n    {\n      \"id\": 12,\n      \"email\": \"rachel.howell@reqres.in\",\n      \"first_name\": \"Rachel\",\n      \"last_name\": \"Howell\",\n      \"avatar\": \"https://reqres.in/img/faces/12-image.jpg\"\n    }\n  ],\n  \"support\": {\n    \"url\": \"https://reqres.in/go/clerk\",\n    \"text\": \"Your AI coding agent can add authentication and user management to your app with Clerk. Point it to clerk.com/SKILL.md and get building.\",\n    \"sponsored_by\": \"Clerk\"\n  },\n  \"_meta\": {\n    \"powered_by\": \"ReqRes\",\n    \"docs_url\": \"https://reqres.in/docs\",\n    \"upgrade_url\": \"https://app.reqres.in/upgrade\",\n    \"example_url\": \"https://reqres.in/docs#example-app\",\n    \"variant\": \"key_v1\",\n    \"message\": \"You are on the shared demo (no personal key), which has a low daily limit. A free account gives you your own key with 250 requests a day, plus request logs and your own collections.\",\n    \"cta\": {\n      \"label\": \"Get a free key\",\n      \"url\": \"https://app.reqres.in/?utm_source=reqres_api&utm_medium=json&utm_campaign=demo_meta_key\"\n    },\n    \"context\": \"keyless_success\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Get Single User",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code 200\", () => pm.response.to.have.status(200));\r\npm.test(\"Response time < 1000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(1000));\r\npm.test(\"Body mengandung 'email'\", () => pm.expect(pm.response.text()).to.include(\"email\"));\r\npm.test(\"id sesuai request\", () => {\r\n  const idDariUrl = Number(pm.request.url.path[pm.request.url.path.length - 1]);\r\n  pm.expect(pm.response.json().data.id).to.eql(idDariUrl);\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/users/{{userId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "users",
+            "{{userId}}"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Get List User",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://reqres.in/api/users/2",
+              "protocol": "https",
+              "host": [
+                "reqres",
+                "in"
+              ],
+              "path": [
+                "api",
+                "users",
+                "2"
+              ]
+            }
+          },
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": ":status",
+              "value": "200"
+            },
+            {
+              "key": "date",
+              "value": "Fri, 20 Nov 2026 15:13:44 GMT"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "access-control-allow-origin",
+              "value": "*"
+            },
+            {
+              "key": "access-control-expose-headers",
+              "value": "Retry-After,X-Request-ID,Link,X-Total-Count,RateLimit-Limit,RateLimit-Remaining,RateLimit-Reset,RateLimit-Policy,X-RateLimit-Limit,X-RateLimit-Remaining,X-RateLimit-Reset"
+            },
+            {
+              "key": "cache-control",
+              "value": "public, max-age=30"
+            },
+            {
+              "key": "cdn-cache-control",
+              "value": "no-store"
+            },
+            {
+              "key": "cross-origin-opener-policy",
+              "value": "same-origin"
+            },
+            {
+              "key": "cross-origin-resource-policy",
+              "value": "cross-origin"
+            },
+            {
+              "key": "etag",
+              "value": "W/\"37e-r5XqK1Phm+1j3F8rNrB9pB/B4iY\""
+            },
+            {
+              "key": "link",
+              "value": "<https://reqres.in/openapi.json>; rel=\"service-desc\", <https://reqres.in/docs>; rel=\"service-doc\""
+            },
+            {
+              "key": "nel",
+              "value": "{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}"
+            },
+            {
+              "key": "origin-agent-cluster",
+              "value": "?1"
+            },
+            {
+              "key": "ratelimit-limit",
+              "value": "20"
+            },
+            {
+              "key": "ratelimit-policy",
+              "value": "20;w=60"
+            },
+            {
+              "key": "ratelimit-remaining",
+              "value": "19"
+            },
+            {
+              "key": "ratelimit-reset",
+              "value": "60"
+            },
+            {
+              "key": "referrer-policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "report-to",
+              "value": "{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=tXHUPO38Xw3APXy1KXcMsE0TPvR%2FxyHg84M6XfviW%2BM%3D\\u0026sid=c4c9725f-1ab0-44d8-820f-430df2718e11\\u0026ts=1795187624\"}],\"max_age\":3600}"
+            },
+            {
+              "key": "reporting-endpoints",
+              "value": "heroku-nel=\"https://nel.heroku.com/reports?s=tXHUPO38Xw3APXy1KXcMsE0TPvR%2FxyHg84M6XfviW%2BM%3D&sid=c4c9725f-1ab0-44d8-820f-430df2718e11&ts=1795187624\""
+            },
+            {
+              "key": "server",
+              "value": "cloudflare"
+            },
+            {
+              "key": "strict-transport-security",
+              "value": "max-age=31536000; includeSubDomains"
+            },
+            {
+              "key": "via",
+              "value": "1.1 heroku-router"
+            },
+            {
+              "key": "x-content-type-options",
+              "value": "nosniff"
+            },
+            {
+              "key": "x-dns-prefetch-control",
+              "value": "off"
+            },
+            {
+              "key": "x-download-options",
+              "value": "noopen"
+            },
+            {
+              "key": "x-frame-options",
+              "value": "DENY"
+            },
+            {
+              "key": "x-permitted-cross-domain-policies",
+              "value": "none"
+            },
+            {
+              "key": "x-powered-by",
+              "value": "ReqRes.in - Deploy backends in 30 seconds"
+            },
+            {
+              "key": "x-ratelimit-limit",
+              "value": "250"
+            },
+            {
+              "key": "x-ratelimit-remaining",
+              "value": "227"
+            },
+            {
+              "key": "x-ratelimit-reset",
+              "value": "1795219200"
+            },
+            {
+              "key": "x-reqres-docs",
+              "value": "https://reqres.in"
+            },
+            {
+              "key": "x-reqres-message",
+              "value": "This API is powered by ReqRes. Deploy your own backend in 30 seconds!"
+            },
+            {
+              "key": "x-reqres-templates",
+              "value": "https://app.reqres.in/templates"
+            },
+            {
+              "key": "x-reqres-tip",
+              "value": "Add real user auth to your app with magic codes - reqres.in/docs"
+            },
+            {
+              "key": "x-reqres-upgrade",
+              "value": "https://app.reqres.in/upgrade"
+            },
+            {
+              "key": "x-request-id",
+              "value": "572ef8b8-e766-2d12-939e-c8b5282aafd6"
+            },
+            {
+              "key": "x-robots-tag",
+              "value": "noindex, nofollow"
+            },
+            {
+              "key": "x-xss-protection",
+              "value": "0"
+            },
+            {
+              "key": "cf-cache-status",
+              "value": "BYPASS"
+            },
+            {
+              "key": "content-encoding",
+              "value": "br"
+            },
+            {
+              "key": "cf-ray",
+              "value": "a5d8667a7aff39b7-SIN"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"data\": {\n    \"id\": 2,\n    \"email\": \"janet.weaver@reqres.in\",\n    \"first_name\": \"Janet\",\n    \"last_name\": \"Weaver\",\n    \"avatar\": \"https://reqres.in/img/faces/2-image.jpg\"\n  },\n  \"support\": {\n    \"url\": \"https://reqres.in/go/clerk\",\n    \"text\": \"Your AI coding agent can add authentication and user management to your app with Clerk. Point it to clerk.com/SKILL.md and get building.\",\n    \"sponsored_by\": \"Clerk\"\n  },\n  \"_meta\": {\n    \"powered_by\": \"ReqRes\",\n    \"docs_url\": \"https://reqres.in/docs\",\n    \"upgrade_url\": \"https://app.reqres.in/upgrade\",\n    \"example_url\": \"https://reqres.in/docs#example-app\",\n    \"variant\": \"key_v1\",\n    \"message\": \"You are on the shared demo (no personal key), which has a low daily limit. A free account gives you your own key with 250 requests a day, plus request logs and your own collections.\",\n    \"cta\": {\n      \"label\": \"Get a free key\",\n      \"url\": \"https://app.reqres.in/?utm_source=reqres_api&utm_medium=json&utm_campaign=demo_meta_key\"\n    },\n    \"context\": \"keyless_success\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Get User Not Found",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code 404\", () => pm.response.to.have.status(404));\r\npm.test(\"Response time < 1000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(1000));\r\npm.test(\"Body kosong {}\", () => pm.expect(pm.response.text()).to.eql(\"{}\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/users/23",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "users",
+            "23"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Get User Not Found",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://reqres.in/api/users/23",
+              "protocol": "https",
+              "host": [
+                "reqres",
+                "in"
+              ],
+              "path": [
+                "api",
+                "users",
+                "23"
+              ]
+            }
+          },
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": ":status",
+              "value": "404"
+            },
+            {
+              "key": "date",
+              "value": "Fri, 20 Nov 2026 15:13:49 GMT"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "content-length",
+              "value": "2"
+            },
+            {
+              "key": "access-control-allow-origin",
+              "value": "*"
+            },
+            {
+              "key": "access-control-expose-headers",
+              "value": "Retry-After,X-Request-ID,Link,X-Total-Count,RateLimit-Limit,RateLimit-Remaining,RateLimit-Reset,RateLimit-Policy,X-RateLimit-Limit,X-RateLimit-Remaining,X-RateLimit-Reset"
+            },
+            {
+              "key": "cache-control",
+              "value": "no-store"
+            },
+            {
+              "key": "cross-origin-opener-policy",
+              "value": "same-origin"
+            },
+            {
+              "key": "cross-origin-resource-policy",
+              "value": "cross-origin"
+            },
+            {
+              "key": "etag",
+              "value": "W/\"2-vyGp6PvFo4RvsFtPoIWeCReyIC8\""
+            },
+            {
+              "key": "link",
+              "value": "<https://reqres.in/openapi.json>; rel=\"service-desc\", <https://reqres.in/docs>; rel=\"service-doc\""
+            },
+            {
+              "key": "nel",
+              "value": "{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}"
+            },
+            {
+              "key": "origin-agent-cluster",
+              "value": "?1"
+            },
+            {
+              "key": "ratelimit-limit",
+              "value": "20"
+            },
+            {
+              "key": "ratelimit-policy",
+              "value": "20;w=60"
+            },
+            {
+              "key": "ratelimit-remaining",
+              "value": "19"
+            },
+            {
+              "key": "ratelimit-reset",
+              "value": "60"
+            },
+            {
+              "key": "referrer-policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "report-to",
+              "value": "{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=3cW%2B1KB0bIVKhELdsQpDQGKYo7228E8k7%2FlWleTwoK0%3D\\u0026sid=c4c9725f-1ab0-44d8-820f-430df2718e11\\u0026ts=1795187628\"}],\"max_age\":3600}"
+            },
+            {
+              "key": "reporting-endpoints",
+              "value": "heroku-nel=\"https://nel.heroku.com/reports?s=3cW%2B1KB0bIVKhELdsQpDQGKYo7228E8k7%2FlWleTwoK0%3D&sid=c4c9725f-1ab0-44d8-820f-430df2718e11&ts=1795187628\""
+            },
+            {
+              "key": "server",
+              "value": "cloudflare"
+            },
+            {
+              "key": "strict-transport-security",
+              "value": "max-age=31536000; includeSubDomains"
+            },
+            {
+              "key": "via",
+              "value": "1.1 heroku-router"
+            },
+            {
+              "key": "x-content-type-options",
+              "value": "nosniff"
+            },
+            {
+              "key": "x-dns-prefetch-control",
+              "value": "off"
+            },
+            {
+              "key": "x-download-options",
+              "value": "noopen"
+            },
+            {
+              "key": "x-frame-options",
+              "value": "DENY"
+            },
+            {
+              "key": "x-permitted-cross-domain-policies",
+              "value": "none"
+            },
+            {
+              "key": "x-powered-by",
+              "value": "ReqRes.in - Deploy backends in 30 seconds"
+            },
+            {
+              "key": "x-ratelimit-limit",
+              "value": "250"
+            },
+            {
+              "key": "x-ratelimit-remaining",
+              "value": "226"
+            },
+            {
+              "key": "x-ratelimit-reset",
+              "value": "1795219200"
+            },
+            {
+              "key": "x-reqres-docs",
+              "value": "https://reqres.in"
+            },
+            {
+              "key": "x-reqres-message",
+              "value": "This API is powered by ReqRes. Deploy your own backend in 30 seconds!"
+            },
+            {
+              "key": "x-reqres-templates",
+              "value": "https://app.reqres.in/templates"
+            },
+            {
+              "key": "x-reqres-tip",
+              "value": "Build with your own data, not fixtures - app.reqres.in/dashboard"
+            },
+            {
+              "key": "x-reqres-upgrade",
+              "value": "https://app.reqres.in/upgrade"
+            },
+            {
+              "key": "x-request-id",
+              "value": "6a96d8d4-ac3a-65fb-8b8d-ac5baecb36b7"
+            },
+            {
+              "key": "x-robots-tag",
+              "value": "noindex, nofollow"
+            },
+            {
+              "key": "x-xss-protection",
+              "value": "0"
+            },
+            {
+              "key": "cf-cache-status",
+              "value": "BYPASS"
+            },
+            {
+              "key": "cf-ray",
+              "value": "a5d866975c8139b7-SIN"
+            }
+          ],
+          "cookie": [],
+          "body": "{}"
+        }
+      ]
+    },
+    {
+      "name": "Post User 1",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code 201\", () => pm.response.to.have.status(201));\r\npm.test(\"Response time < 1000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(1000));\r\npm.test(\"Body mengandung 'createdAt'\", () => pm.expect(pm.response.text()).to.include(\"createdAt\"));\r\n\r\nconst req = JSON.parse(pm.request.body.raw);\r\nconst res = pm.response.json();\r\npm.test(\"name & job sesuai request\", () => {\r\n  pm.expect(res.name).to.eql(req.name);\r\n  pm.expect(res.job).to.eql(req.job);\r\n});\r\npm.test(\"id tersedia\", () => pm.expect(res.id).to.exist);\r\npm.collectionVariables.set(\"userId1\", res.id); "
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"Ivan\",\r\n  \"job\": \"qa magang\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/users",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "users"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Post User 1",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Ivan\",\r\n  \"job\": \"qa magang\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://reqres.in/api/users",
+              "protocol": "https",
+              "host": [
+                "reqres",
+                "in"
+              ],
+              "path": [
+                "api",
+                "users"
+              ]
+            }
+          },
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": ":status",
+              "value": "201"
+            },
+            {
+              "key": "date",
+              "value": "Fri, 20 Nov 2026 15:13:55 GMT"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "content-length",
+              "value": "1024"
+            },
+            {
+              "key": "access-control-allow-origin",
+              "value": "*"
+            },
+            {
+              "key": "access-control-expose-headers",
+              "value": "Retry-After,X-Request-ID,Link,X-Total-Count,RateLimit-Limit,RateLimit-Remaining,RateLimit-Reset,RateLimit-Policy,X-RateLimit-Limit,X-RateLimit-Remaining,X-RateLimit-Reset"
+            },
+            {
+              "key": "cache-control",
+              "value": "no-store"
+            },
+            {
+              "key": "cross-origin-opener-policy",
+              "value": "same-origin"
+            },
+            {
+              "key": "cross-origin-resource-policy",
+              "value": "cross-origin"
+            },
+            {
+              "key": "etag",
+              "value": "W/\"400-kF/pDYIy+cIIUXFOmbkC7nWYOVo\""
+            },
+            {
+              "key": "link",
+              "value": "<https://reqres.in/openapi.json>; rel=\"service-desc\", <https://reqres.in/docs>; rel=\"service-doc\""
+            },
+            {
+              "key": "nel",
+              "value": "{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}"
+            },
+            {
+              "key": "origin-agent-cluster",
+              "value": "?1"
+            },
+            {
+              "key": "ratelimit-limit",
+              "value": "20"
+            },
+            {
+              "key": "ratelimit-policy",
+              "value": "20;w=60"
+            },
+            {
+              "key": "ratelimit-remaining",
+              "value": "19"
+            },
+            {
+              "key": "ratelimit-reset",
+              "value": "60"
+            },
+            {
+              "key": "referrer-policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "report-to",
+              "value": "{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=gBI7vaDospMMUhRY2DvXxKnRZuRAnUjyczPyabaEEww%3D\\u0026sid=c4c9725f-1ab0-44d8-820f-430df2718e11\\u0026ts=1795187635\"}],\"max_age\":3600}"
+            },
+            {
+              "key": "reporting-endpoints",
+              "value": "heroku-nel=\"https://nel.heroku.com/reports?s=gBI7vaDospMMUhRY2DvXxKnRZuRAnUjyczPyabaEEww%3D&sid=c4c9725f-1ab0-44d8-820f-430df2718e11&ts=1795187635\""
+            },
+            {
+              "key": "server",
+              "value": "cloudflare"
+            },
+            {
+              "key": "strict-transport-security",
+              "value": "max-age=31536000; includeSubDomains"
+            },
+            {
+              "key": "via",
+              "value": "1.1 heroku-router"
+            },
+            {
+              "key": "x-content-type-options",
+              "value": "nosniff"
+            },
+            {
+              "key": "x-dns-prefetch-control",
+              "value": "off"
+            },
+            {
+              "key": "x-download-options",
+              "value": "noopen"
+            },
+            {
+              "key": "x-frame-options",
+              "value": "DENY"
+            },
+            {
+              "key": "x-permitted-cross-domain-policies",
+              "value": "none"
+            },
+            {
+              "key": "x-powered-by",
+              "value": "ReqRes.in - Deploy backends in 30 seconds"
+            },
+            {
+              "key": "x-ratelimit-limit",
+              "value": "250"
+            },
+            {
+              "key": "x-ratelimit-remaining",
+              "value": "225"
+            },
+            {
+              "key": "x-ratelimit-reset",
+              "value": "1795219200"
+            },
+            {
+              "key": "x-reqres-docs",
+              "value": "https://reqres.in"
+            },
+            {
+              "key": "x-reqres-message",
+              "value": "This API is powered by ReqRes. Deploy your own backend in 30 seconds!"
+            },
+            {
+              "key": "x-reqres-templates",
+              "value": "https://app.reqres.in/templates"
+            },
+            {
+              "key": "x-reqres-tip",
+              "value": "Create your own backend with persistent data - app.reqres.in/dashboard"
+            },
+            {
+              "key": "x-reqres-upgrade",
+              "value": "https://app.reqres.in/upgrade"
+            },
+            {
+              "key": "x-request-id",
+              "value": "ecc60000-91e5-02f9-29d2-26b0c88048c8"
+            },
+            {
+              "key": "x-robots-tag",
+              "value": "noindex, nofollow"
+            },
+            {
+              "key": "x-xss-protection",
+              "value": "0"
+            },
+            {
+              "key": "cf-cache-status",
+              "value": "DYNAMIC"
+            },
+            {
+              "key": "cf-ray",
+              "value": "a5d866c0acda39b7-SIN"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"name\": \"Ivan\",\n  \"job\": \"qa magang\",\n  \"id\": \"314\",\n  \"createdAt\": \"2026-11-20T15:13:55.577Z\",\n  \"support\": {\n    \"url\": \"https://reqres.in/go/clerk\",\n    \"text\": \"Your AI coding agent can add authentication and user management to your app with Clerk. Point it to clerk.com/SKILL.md and get building.\",\n    \"sponsored_by\": \"Clerk\"\n  },\n  \"_meta\": {\n    \"powered_by\": \"ReqRes\",\n    \"docs_url\": \"https://reqres.in/docs\",\n    \"upgrade_url\": \"https://app.reqres.in/upgrade\",\n    \"example_url\": \"https://reqres.in/docs#example-app\",\n    \"variant\": \"key_v1\",\n    \"message\": \"You are on the shared demo (no personal key), which has a low daily limit. A free account gives you your own key with 250 requests a day, plus request logs and your own collections.\",\n    \"cta\": {\n      \"label\": \"Get a free key\",\n      \"url\": \"https://app.reqres.in/?utm_source=reqres_api&utm_medium=json&utm_campaign=demo_meta_key\"\n    },\n    \"context\": \"keyless_success\",\n    \"persisted\": false,\n    \"persistence\": \"Demo endpoints echo writes without saving them. For data that persists, create a free project with POST https://reqres.in/api/projects/sandbox (no signup).\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Put User 1",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code 200\", () => pm.response.to.have.status(200));\r\npm.test(\"Response time < 1000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(1000));\r\npm.test(\"Body mengandung 'updatedAt'\", () => pm.expect(pm.response.text()).to.include(\"updatedAt\"));\r\npm.test(\"job ter-update\", () => {\r\n  const req = JSON.parse(pm.request.body.raw);\r\n  pm.expect(pm.response.json().job).to.eql(req.job);\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"ivandrmwn\",\r\n  \"job\": \"qa lead\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/users/{{userId1}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "users",
+            "{{userId1}}"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Put User 1",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"ivandrmwn\",\r\n  \"job\": \"qa lead\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://reqres.in/api/users/306",
+              "protocol": "https",
+              "host": [
+                "reqres",
+                "in"
+              ],
+              "path": [
+                "api",
+                "users",
+                "306"
+              ]
+            }
+          },
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": ":status",
+              "value": "200"
+            },
+            {
+              "key": "date",
+              "value": "Fri, 20 Nov 2026 15:13:59 GMT"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "access-control-allow-origin",
+              "value": "*"
+            },
+            {
+              "key": "access-control-expose-headers",
+              "value": "Retry-After,X-Request-ID,Link,X-Total-Count,RateLimit-Limit,RateLimit-Remaining,RateLimit-Reset,RateLimit-Policy,X-RateLimit-Limit,X-RateLimit-Remaining,X-RateLimit-Reset"
+            },
+            {
+              "key": "cache-control",
+              "value": "no-store"
+            },
+            {
+              "key": "cross-origin-opener-policy",
+              "value": "same-origin"
+            },
+            {
+              "key": "cross-origin-resource-policy",
+              "value": "cross-origin"
+            },
+            {
+              "key": "etag",
+              "value": "W/\"3f8-XBaDsurWNIO8vvp5lqwpGWdSZUg\""
+            },
+            {
+              "key": "link",
+              "value": "<https://reqres.in/openapi.json>; rel=\"service-desc\", <https://reqres.in/docs>; rel=\"service-doc\""
+            },
+            {
+              "key": "nel",
+              "value": "{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}"
+            },
+            {
+              "key": "origin-agent-cluster",
+              "value": "?1"
+            },
+            {
+              "key": "ratelimit-limit",
+              "value": "20"
+            },
+            {
+              "key": "ratelimit-policy",
+              "value": "20;w=60"
+            },
+            {
+              "key": "ratelimit-remaining",
+              "value": "19"
+            },
+            {
+              "key": "ratelimit-reset",
+              "value": "60"
+            },
+            {
+              "key": "referrer-policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "report-to",
+              "value": "{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=v4nj2o%2FXdzYjFDMRxkR5i%2B%2BVsTbi6RzQQJv7qVHc8TI%3D\\u0026sid=c4c9725f-1ab0-44d8-820f-430df2718e11\\u0026ts=1795187639\"}],\"max_age\":3600}"
+            },
+            {
+              "key": "reporting-endpoints",
+              "value": "heroku-nel=\"https://nel.heroku.com/reports?s=v4nj2o%2FXdzYjFDMRxkR5i%2B%2BVsTbi6RzQQJv7qVHc8TI%3D&sid=c4c9725f-1ab0-44d8-820f-430df2718e11&ts=1795187639\""
+            },
+            {
+              "key": "server",
+              "value": "cloudflare"
+            },
+            {
+              "key": "strict-transport-security",
+              "value": "max-age=31536000; includeSubDomains"
+            },
+            {
+              "key": "via",
+              "value": "1.1 heroku-router"
+            },
+            {
+              "key": "x-content-type-options",
+              "value": "nosniff"
+            },
+            {
+              "key": "x-dns-prefetch-control",
+              "value": "off"
+            },
+            {
+              "key": "x-download-options",
+              "value": "noopen"
+            },
+            {
+              "key": "x-frame-options",
+              "value": "DENY"
+            },
+            {
+              "key": "x-permitted-cross-domain-policies",
+              "value": "none"
+            },
+            {
+              "key": "x-powered-by",
+              "value": "ReqRes.in - Deploy backends in 30 seconds"
+            },
+            {
+              "key": "x-ratelimit-limit",
+              "value": "250"
+            },
+            {
+              "key": "x-ratelimit-remaining",
+              "value": "224"
+            },
+            {
+              "key": "x-ratelimit-reset",
+              "value": "1795219200"
+            },
+            {
+              "key": "x-reqres-docs",
+              "value": "https://reqres.in"
+            },
+            {
+              "key": "x-reqres-message",
+              "value": "This API is powered by ReqRes. Deploy your own backend in 30 seconds!"
+            },
+            {
+              "key": "x-reqres-templates",
+              "value": "https://app.reqres.in/templates"
+            },
+            {
+              "key": "x-reqres-tip",
+              "value": "Need more than /api/users? Build custom collections - app.reqres.in/dashboard"
+            },
+            {
+              "key": "x-reqres-upgrade",
+              "value": "https://app.reqres.in/upgrade"
+            },
+            {
+              "key": "x-request-id",
+              "value": "6e15849e-b5fd-51c6-92c1-a17ea65110d7"
+            },
+            {
+              "key": "x-robots-tag",
+              "value": "noindex, nofollow"
+            },
+            {
+              "key": "x-xss-protection",
+              "value": "0"
+            },
+            {
+              "key": "cf-cache-status",
+              "value": "DYNAMIC"
+            },
+            {
+              "key": "content-encoding",
+              "value": "br"
+            },
+            {
+              "key": "cf-ray",
+              "value": "a5d866da4a1439b7-SIN"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"name\": \"ivandrmwn\",\n  \"job\": \"qa lead\",\n  \"updatedAt\": \"2026-11-20T15:13:59.675Z\",\n  \"support\": {\n    \"url\": \"https://reqres.in/go/clerk\",\n    \"text\": \"Your AI coding agent can add authentication and user management to your app with Clerk. Point it to clerk.com/SKILL.md and get building.\",\n    \"sponsored_by\": \"Clerk\"\n  },\n  \"_meta\": {\n    \"powered_by\": \"ReqRes\",\n    \"docs_url\": \"https://reqres.in/docs\",\n    \"upgrade_url\": \"https://app.reqres.in/upgrade\",\n    \"example_url\": \"https://reqres.in/docs#example-app\",\n    \"variant\": \"key_v1\",\n    \"message\": \"You are on the shared demo (no personal key), which has a low daily limit. A free account gives you your own key with 250 requests a day, plus request logs and your own collections.\",\n    \"cta\": {\n      \"label\": \"Get a free key\",\n      \"url\": \"https://app.reqres.in/?utm_source=reqres_api&utm_medium=json&utm_campaign=demo_meta_key\"\n    },\n    \"context\": \"keyless_success\",\n    \"persisted\": false,\n    \"persistence\": \"Demo endpoints echo writes without saving them. For data that persists, create a free project with POST https://reqres.in/api/projects/sandbox (no signup).\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Patch User 1",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code 200\", () => pm.response.to.have.status(200));\r\npm.test(\"Response time < 1000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(1000));\r\npm.test(\"Body mengandung 'updatedAt'\", () => pm.expect(pm.response.text()).to.include(\"updatedAt\"));\r\npm.test(\"job ter-update\", () => {\r\n  const req = JSON.parse(pm.request.body.raw);\r\n  pm.expect(pm.response.json().job).to.eql(req.job);\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"job\": \"qa profesional\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/users/{{userId1}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "users",
+            "{{userId1}}"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Patch User 1",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"job\": \"qa profesional\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://reqres.in/api/users/306",
+              "protocol": "https",
+              "host": [
+                "reqres",
+                "in"
+              ],
+              "path": [
+                "api",
+                "users",
+                "306"
+              ]
+            }
+          },
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": ":status",
+              "value": "200"
+            },
+            {
+              "key": "date",
+              "value": "Fri, 20 Nov 2026 15:14:04 GMT"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "access-control-allow-origin",
+              "value": "*"
+            },
+            {
+              "key": "access-control-expose-headers",
+              "value": "Retry-After,X-Request-ID,Link,X-Total-Count,RateLimit-Limit,RateLimit-Remaining,RateLimit-Reset,RateLimit-Policy,X-RateLimit-Limit,X-RateLimit-Remaining,X-RateLimit-Reset"
+            },
+            {
+              "key": "cache-control",
+              "value": "no-store"
+            },
+            {
+              "key": "cross-origin-opener-policy",
+              "value": "same-origin"
+            },
+            {
+              "key": "cross-origin-resource-policy",
+              "value": "cross-origin"
+            },
+            {
+              "key": "etag",
+              "value": "W/\"3ec-XTc4sRYuaG/w7L0uPKm/9RC+hcU\""
+            },
+            {
+              "key": "link",
+              "value": "<https://reqres.in/openapi.json>; rel=\"service-desc\", <https://reqres.in/docs>; rel=\"service-doc\""
+            },
+            {
+              "key": "nel",
+              "value": "{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}"
+            },
+            {
+              "key": "origin-agent-cluster",
+              "value": "?1"
+            },
+            {
+              "key": "ratelimit-limit",
+              "value": "20"
+            },
+            {
+              "key": "ratelimit-policy",
+              "value": "20;w=60"
+            },
+            {
+              "key": "ratelimit-remaining",
+              "value": "18"
+            },
+            {
+              "key": "ratelimit-reset",
+              "value": "52"
+            },
+            {
+              "key": "referrer-policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "report-to",
+              "value": "{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=fnUml11jcRBGNVUcYEvHDtcSsisApC55azNcMd%2BpAYA%3D\\u0026sid=c4c9725f-1ab0-44d8-820f-430df2718e11\\u0026ts=1795187643\"}],\"max_age\":3600}"
+            },
+            {
+              "key": "reporting-endpoints",
+              "value": "heroku-nel=\"https://nel.heroku.com/reports?s=fnUml11jcRBGNVUcYEvHDtcSsisApC55azNcMd%2BpAYA%3D&sid=c4c9725f-1ab0-44d8-820f-430df2718e11&ts=1795187643\""
+            },
+            {
+              "key": "server",
+              "value": "cloudflare"
+            },
+            {
+              "key": "strict-transport-security",
+              "value": "max-age=31536000; includeSubDomains"
+            },
+            {
+              "key": "via",
+              "value": "1.1 heroku-router"
+            },
+            {
+              "key": "x-content-type-options",
+              "value": "nosniff"
+            },
+            {
+              "key": "x-dns-prefetch-control",
+              "value": "off"
+            },
+            {
+              "key": "x-download-options",
+              "value": "noopen"
+            },
+            {
+              "key": "x-frame-options",
+              "value": "DENY"
+            },
+            {
+              "key": "x-permitted-cross-domain-policies",
+              "value": "none"
+            },
+            {
+              "key": "x-powered-by",
+              "value": "ReqRes.in - Deploy backends in 30 seconds"
+            },
+            {
+              "key": "x-ratelimit-limit",
+              "value": "250"
+            },
+            {
+              "key": "x-ratelimit-remaining",
+              "value": "223"
+            },
+            {
+              "key": "x-ratelimit-reset",
+              "value": "1795219200"
+            },
+            {
+              "key": "x-reqres-docs",
+              "value": "https://reqres.in"
+            },
+            {
+              "key": "x-reqres-message",
+              "value": "This API is powered by ReqRes. Deploy your own backend in 30 seconds!"
+            },
+            {
+              "key": "x-reqres-templates",
+              "value": "https://app.reqres.in/templates"
+            },
+            {
+              "key": "x-reqres-tip",
+              "value": "Need more than /api/users? Build custom collections - app.reqres.in/dashboard"
+            },
+            {
+              "key": "x-reqres-upgrade",
+              "value": "https://app.reqres.in/upgrade"
+            },
+            {
+              "key": "x-request-id",
+              "value": "40b5d28d-7e5a-3ce7-274b-06eaaa1288bf"
+            },
+            {
+              "key": "x-robots-tag",
+              "value": "noindex, nofollow"
+            },
+            {
+              "key": "x-xss-protection",
+              "value": "0"
+            },
+            {
+              "key": "cf-cache-status",
+              "value": "DYNAMIC"
+            },
+            {
+              "key": "content-encoding",
+              "value": "br"
+            },
+            {
+              "key": "cf-ray",
+              "value": "a5d866f64b5139b7-SIN"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"job\": \"qa profesional\",\n  \"updatedAt\": \"2026-11-20T15:14:03.978Z\",\n  \"support\": {\n    \"url\": \"https://reqres.in/go/clerk\",\n    \"text\": \"Your AI coding agent can add authentication and user management to your app with Clerk. Point it to clerk.com/SKILL.md and get building.\",\n    \"sponsored_by\": \"Clerk\"\n  },\n  \"_meta\": {\n    \"powered_by\": \"ReqRes\",\n    \"docs_url\": \"https://reqres.in/docs\",\n    \"upgrade_url\": \"https://app.reqres.in/upgrade\",\n    \"example_url\": \"https://reqres.in/docs#example-app\",\n    \"variant\": \"key_v1\",\n    \"message\": \"You are on the shared demo (no personal key), which has a low daily limit. A free account gives you your own key with 250 requests a day, plus request logs and your own collections.\",\n    \"cta\": {\n      \"label\": \"Get a free key\",\n      \"url\": \"https://app.reqres.in/?utm_source=reqres_api&utm_medium=json&utm_campaign=demo_meta_key\"\n    },\n    \"context\": \"keyless_success\",\n    \"persisted\": false,\n    \"persistence\": \"Demo endpoints echo writes without saving them. For data that persists, create a free project with POST https://reqres.in/api/projects/sandbox (no signup).\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Post User 2",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code 201\", () => pm.response.to.have.status(201));\r\npm.test(\"Response time < 1000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(1000));\r\npm.test(\"Body mengandung 'createdAt'\", () => pm.expect(pm.response.text()).to.include(\"createdAt\"));\r\n\r\nconst req = JSON.parse(pm.request.body.raw);\r\nconst res = pm.response.json();\r\npm.test(\"name & job sesuai request\", () => {\r\n  pm.expect(res.name).to.eql(req.name);\r\n  pm.expect(res.job).to.eql(req.job);\r\n});\r\npm.test(\"id tersedia\", () => pm.expect(res.id).to.exist);\r\npm.collectionVariables.set(\"userId1\", res.id); "
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"Fandi\",\r\n  \"job\": \"fullstack\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/users",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "users"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Post User 1",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Fandi\",\r\n  \"job\": \"fullstack\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://reqres.in/api/users",
+              "protocol": "https",
+              "host": [
+                "reqres",
+                "in"
+              ],
+              "path": [
+                "api",
+                "users"
+              ]
+            }
+          },
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": ":status",
+              "value": "201"
+            },
+            {
+              "key": "date",
+              "value": "Fri, 20 Nov 2026 15:14:07 GMT"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "content-length",
+              "value": "1025"
+            },
+            {
+              "key": "access-control-allow-origin",
+              "value": "*"
+            },
+            {
+              "key": "access-control-expose-headers",
+              "value": "Retry-After,X-Request-ID,Link,X-Total-Count,RateLimit-Limit,RateLimit-Remaining,RateLimit-Reset,RateLimit-Policy,X-RateLimit-Limit,X-RateLimit-Remaining,X-RateLimit-Reset"
+            },
+            {
+              "key": "cache-control",
+              "value": "no-store"
+            },
+            {
+              "key": "cross-origin-opener-policy",
+              "value": "same-origin"
+            },
+            {
+              "key": "cross-origin-resource-policy",
+              "value": "cross-origin"
+            },
+            {
+              "key": "etag",
+              "value": "W/\"401-eSpSAaK2BMy205w/ilTHC7AE7eg\""
+            },
+            {
+              "key": "link",
+              "value": "<https://reqres.in/openapi.json>; rel=\"service-desc\", <https://reqres.in/docs>; rel=\"service-doc\""
+            },
+            {
+              "key": "nel",
+              "value": "{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}"
+            },
+            {
+              "key": "origin-agent-cluster",
+              "value": "?1"
+            },
+            {
+              "key": "ratelimit-limit",
+              "value": "20"
+            },
+            {
+              "key": "ratelimit-policy",
+              "value": "20;w=60"
+            },
+            {
+              "key": "ratelimit-remaining",
+              "value": "17"
+            },
+            {
+              "key": "ratelimit-reset",
+              "value": "48"
+            },
+            {
+              "key": "referrer-policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "report-to",
+              "value": "{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=Oc7qJzyIiQW%2BuY7F87YNIY1YIN64pqHGpPN2CsU6f5U%3D\\u0026sid=c4c9725f-1ab0-44d8-820f-430df2718e11\\u0026ts=1795187647\"}],\"max_age\":3600}"
+            },
+            {
+              "key": "reporting-endpoints",
+              "value": "heroku-nel=\"https://nel.heroku.com/reports?s=Oc7qJzyIiQW%2BuY7F87YNIY1YIN64pqHGpPN2CsU6f5U%3D&sid=c4c9725f-1ab0-44d8-820f-430df2718e11&ts=1795187647\""
+            },
+            {
+              "key": "server",
+              "value": "cloudflare"
+            },
+            {
+              "key": "strict-transport-security",
+              "value": "max-age=31536000; includeSubDomains"
+            },
+            {
+              "key": "via",
+              "value": "1.1 heroku-router"
+            },
+            {
+              "key": "x-content-type-options",
+              "value": "nosniff"
+            },
+            {
+              "key": "x-dns-prefetch-control",
+              "value": "off"
+            },
+            {
+              "key": "x-download-options",
+              "value": "noopen"
+            },
+            {
+              "key": "x-frame-options",
+              "value": "DENY"
+            },
+            {
+              "key": "x-permitted-cross-domain-policies",
+              "value": "none"
+            },
+            {
+              "key": "x-powered-by",
+              "value": "ReqRes.in - Deploy backends in 30 seconds"
+            },
+            {
+              "key": "x-ratelimit-limit",
+              "value": "250"
+            },
+            {
+              "key": "x-ratelimit-remaining",
+              "value": "222"
+            },
+            {
+              "key": "x-ratelimit-reset",
+              "value": "1795219200"
+            },
+            {
+              "key": "x-reqres-docs",
+              "value": "https://reqres.in"
+            },
+            {
+              "key": "x-reqres-message",
+              "value": "This API is powered by ReqRes. Deploy your own backend in 30 seconds!"
+            },
+            {
+              "key": "x-reqres-templates",
+              "value": "https://app.reqres.in/templates"
+            },
+            {
+              "key": "x-reqres-tip",
+              "value": "Add real user auth to your app with magic codes - reqres.in/docs"
+            },
+            {
+              "key": "x-reqres-upgrade",
+              "value": "https://app.reqres.in/upgrade"
+            },
+            {
+              "key": "x-request-id",
+              "value": "2ddd3d67-47ff-cc5f-fb01-772568cb14c2"
+            },
+            {
+              "key": "x-robots-tag",
+              "value": "noindex, nofollow"
+            },
+            {
+              "key": "x-xss-protection",
+              "value": "0"
+            },
+            {
+              "key": "cf-cache-status",
+              "value": "DYNAMIC"
+            },
+            {
+              "key": "cf-ray",
+              "value": "a5d8670cfd0d39b7-SIN"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"name\": \"Fandi\",\n  \"job\": \"fullstack\",\n  \"id\": \"441\",\n  \"createdAt\": \"2026-11-20T15:14:07.609Z\",\n  \"support\": {\n    \"url\": \"https://reqres.in/go/clerk\",\n    \"text\": \"Your AI coding agent can add authentication and user management to your app with Clerk. Point it to clerk.com/SKILL.md and get building.\",\n    \"sponsored_by\": \"Clerk\"\n  },\n  \"_meta\": {\n    \"powered_by\": \"ReqRes\",\n    \"docs_url\": \"https://reqres.in/docs\",\n    \"upgrade_url\": \"https://app.reqres.in/upgrade\",\n    \"example_url\": \"https://reqres.in/docs#example-app\",\n    \"variant\": \"key_v1\",\n    \"message\": \"You are on the shared demo (no personal key), which has a low daily limit. A free account gives you your own key with 250 requests a day, plus request logs and your own collections.\",\n    \"cta\": {\n      \"label\": \"Get a free key\",\n      \"url\": \"https://app.reqres.in/?utm_source=reqres_api&utm_medium=json&utm_campaign=demo_meta_key\"\n    },\n    \"context\": \"keyless_success\",\n    \"persisted\": false,\n    \"persistence\": \"Demo endpoints echo writes without saving them. For data that persists, create a free project with POST https://reqres.in/api/projects/sandbox (no signup).\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Put User 2",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code 200\", () => pm.response.to.have.status(200));\r\npm.test(\"Response time < 1000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(1000));\r\npm.test(\"Body mengandung 'updatedAt'\", () => pm.expect(pm.response.text()).to.include(\"updatedAt\"));\r\npm.test(\"job ter-update\", () => {\r\n  const req = JSON.parse(pm.request.body.raw);\r\n  pm.expect(pm.response.json().job).to.eql(req.job);\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"Fandi Rahman\",\r\n  \"job\": \"Frontend\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/users/{{userId2}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "users",
+            "{{userId2}}"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Put User 2'",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Fandi Rahman\",\r\n  \"job\": \"Frontend\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://reqres.in/api/users/270",
+              "protocol": "https",
+              "host": [
+                "reqres",
+                "in"
+              ],
+              "path": [
+                "api",
+                "users",
+                "270"
+              ]
+            }
+          },
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": ":status",
+              "value": "200"
+            },
+            {
+              "key": "date",
+              "value": "Fri, 20 Nov 2026 15:14:11 GMT"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "access-control-allow-origin",
+              "value": "*"
+            },
+            {
+              "key": "access-control-expose-headers",
+              "value": "Retry-After,X-Request-ID,Link,X-Total-Count,RateLimit-Limit,RateLimit-Remaining,RateLimit-Reset,RateLimit-Policy,X-RateLimit-Limit,X-RateLimit-Remaining,X-RateLimit-Reset"
+            },
+            {
+              "key": "cache-control",
+              "value": "no-store"
+            },
+            {
+              "key": "cross-origin-opener-policy",
+              "value": "same-origin"
+            },
+            {
+              "key": "cross-origin-resource-policy",
+              "value": "cross-origin"
+            },
+            {
+              "key": "etag",
+              "value": "W/\"3fc-+i6JZqgs7+7Y67Kv87+/vT6crx4\""
+            },
+            {
+              "key": "link",
+              "value": "<https://reqres.in/openapi.json>; rel=\"service-desc\", <https://reqres.in/docs>; rel=\"service-doc\""
+            },
+            {
+              "key": "nel",
+              "value": "{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}"
+            },
+            {
+              "key": "origin-agent-cluster",
+              "value": "?1"
+            },
+            {
+              "key": "ratelimit-limit",
+              "value": "20"
+            },
+            {
+              "key": "ratelimit-policy",
+              "value": "20;w=60"
+            },
+            {
+              "key": "ratelimit-remaining",
+              "value": "19"
+            },
+            {
+              "key": "ratelimit-reset",
+              "value": "60"
+            },
+            {
+              "key": "referrer-policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "report-to",
+              "value": "{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=tfWULlFDo7oMm7aPqv8PFyRPA8Z9cGoxxUAdj0lxtF0%3D\\u0026sid=c4c9725f-1ab0-44d8-820f-430df2718e11\\u0026ts=1795187651\"}],\"max_age\":3600}"
+            },
+            {
+              "key": "reporting-endpoints",
+              "value": "heroku-nel=\"https://nel.heroku.com/reports?s=tfWULlFDo7oMm7aPqv8PFyRPA8Z9cGoxxUAdj0lxtF0%3D&sid=c4c9725f-1ab0-44d8-820f-430df2718e11&ts=1795187651\""
+            },
+            {
+              "key": "server",
+              "value": "cloudflare"
+            },
+            {
+              "key": "strict-transport-security",
+              "value": "max-age=31536000; includeSubDomains"
+            },
+            {
+              "key": "via",
+              "value": "1.1 heroku-router"
+            },
+            {
+              "key": "x-content-type-options",
+              "value": "nosniff"
+            },
+            {
+              "key": "x-dns-prefetch-control",
+              "value": "off"
+            },
+            {
+              "key": "x-download-options",
+              "value": "noopen"
+            },
+            {
+              "key": "x-frame-options",
+              "value": "DENY"
+            },
+            {
+              "key": "x-permitted-cross-domain-policies",
+              "value": "none"
+            },
+            {
+              "key": "x-powered-by",
+              "value": "ReqRes.in - Deploy backends in 30 seconds"
+            },
+            {
+              "key": "x-ratelimit-limit",
+              "value": "250"
+            },
+            {
+              "key": "x-ratelimit-remaining",
+              "value": "221"
+            },
+            {
+              "key": "x-ratelimit-reset",
+              "value": "1795219200"
+            },
+            {
+              "key": "x-reqres-docs",
+              "value": "https://reqres.in"
+            },
+            {
+              "key": "x-reqres-message",
+              "value": "This API is powered by ReqRes. Deploy your own backend in 30 seconds!"
+            },
+            {
+              "key": "x-reqres-templates",
+              "value": "https://app.reqres.in/templates"
+            },
+            {
+              "key": "x-reqres-tip",
+              "value": "Need more than /api/users? Build custom collections - app.reqres.in/dashboard"
+            },
+            {
+              "key": "x-reqres-upgrade",
+              "value": "https://app.reqres.in/upgrade"
+            },
+            {
+              "key": "x-request-id",
+              "value": "2605f8c8-4199-f335-2cb8-6efee77dbc45"
+            },
+            {
+              "key": "x-robots-tag",
+              "value": "noindex, nofollow"
+            },
+            {
+              "key": "x-xss-protection",
+              "value": "0"
+            },
+            {
+              "key": "cf-cache-status",
+              "value": "DYNAMIC"
+            },
+            {
+              "key": "content-encoding",
+              "value": "br"
+            },
+            {
+              "key": "cf-ray",
+              "value": "a5d86724b91e39b7-SIN"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"name\": \"Fandi Rahman\",\n  \"job\": \"Frontend\",\n  \"updatedAt\": \"2026-11-20T15:14:11.595Z\",\n  \"support\": {\n    \"url\": \"https://reqres.in/go/clerk\",\n    \"text\": \"Your AI coding agent can add authentication and user management to your app with Clerk. Point it to clerk.com/SKILL.md and get building.\",\n    \"sponsored_by\": \"Clerk\"\n  },\n  \"_meta\": {\n    \"powered_by\": \"ReqRes\",\n    \"docs_url\": \"https://reqres.in/docs\",\n    \"upgrade_url\": \"https://app.reqres.in/upgrade\",\n    \"example_url\": \"https://reqres.in/docs#example-app\",\n    \"variant\": \"key_v1\",\n    \"message\": \"You are on the shared demo (no personal key), which has a low daily limit. A free account gives you your own key with 250 requests a day, plus request logs and your own collections.\",\n    \"cta\": {\n      \"label\": \"Get a free key\",\n      \"url\": \"https://app.reqres.in/?utm_source=reqres_api&utm_medium=json&utm_campaign=demo_meta_key\"\n    },\n    \"context\": \"keyless_success\",\n    \"persisted\": false,\n    \"persistence\": \"Demo endpoints echo writes without saving them. For data that persists, create a free project with POST https://reqres.in/api/projects/sandbox (no signup).\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Patch User 2",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code 200\", () => pm.response.to.have.status(200));\r\npm.test(\"Response time < 1000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(1000));\r\npm.test(\"Body mengandung 'updatedAt'\", () => pm.expect(pm.response.text()).to.include(\"updatedAt\"));\r\npm.test(\"job ter-update\", () => {\r\n  const req = JSON.parse(pm.request.body.raw);\r\n  pm.expect(pm.response.json().job).to.eql(req.job);\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"job\": \"Backend\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/users/{{userId2}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "users",
+            "{{userId2}}"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Patch user 2",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"job\": \"Backend\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://reqres.in/api/users/270",
+              "protocol": "https",
+              "host": [
+                "reqres",
+                "in"
+              ],
+              "path": [
+                "api",
+                "users",
+                "270"
+              ]
+            }
+          },
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": ":status",
+              "value": "200"
+            },
+            {
+              "key": "date",
+              "value": "Fri, 20 Nov 2026 15:14:15 GMT"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "access-control-allow-origin",
+              "value": "*"
+            },
+            {
+              "key": "access-control-expose-headers",
+              "value": "Retry-After,X-Request-ID,Link,X-Total-Count,RateLimit-Limit,RateLimit-Remaining,RateLimit-Reset,RateLimit-Policy,X-RateLimit-Limit,X-RateLimit-Remaining,X-RateLimit-Reset"
+            },
+            {
+              "key": "cache-control",
+              "value": "no-store"
+            },
+            {
+              "key": "cross-origin-opener-policy",
+              "value": "same-origin"
+            },
+            {
+              "key": "cross-origin-resource-policy",
+              "value": "cross-origin"
+            },
+            {
+              "key": "etag",
+              "value": "W/\"3e5-eaXfHu7BDydYOa+K+ZW5mGev0NA\""
+            },
+            {
+              "key": "link",
+              "value": "<https://reqres.in/openapi.json>; rel=\"service-desc\", <https://reqres.in/docs>; rel=\"service-doc\""
+            },
+            {
+              "key": "nel",
+              "value": "{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}"
+            },
+            {
+              "key": "origin-agent-cluster",
+              "value": "?1"
+            },
+            {
+              "key": "ratelimit-limit",
+              "value": "20"
+            },
+            {
+              "key": "ratelimit-policy",
+              "value": "20;w=60"
+            },
+            {
+              "key": "ratelimit-remaining",
+              "value": "16"
+            },
+            {
+              "key": "ratelimit-reset",
+              "value": "40"
+            },
+            {
+              "key": "referrer-policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "report-to",
+              "value": "{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=wW84EYrYDosDZgN8Rfq0ui5aXGnNL%2FRYl%2F4feYJX9kc%3D\\u0026sid=c4c9725f-1ab0-44d8-820f-430df2718e11\\u0026ts=1795187655\"}],\"max_age\":3600}"
+            },
+            {
+              "key": "reporting-endpoints",
+              "value": "heroku-nel=\"https://nel.heroku.com/reports?s=wW84EYrYDosDZgN8Rfq0ui5aXGnNL%2FRYl%2F4feYJX9kc%3D&sid=c4c9725f-1ab0-44d8-820f-430df2718e11&ts=1795187655\""
+            },
+            {
+              "key": "server",
+              "value": "cloudflare"
+            },
+            {
+              "key": "strict-transport-security",
+              "value": "max-age=31536000; includeSubDomains"
+            },
+            {
+              "key": "via",
+              "value": "1.1 heroku-router"
+            },
+            {
+              "key": "x-content-type-options",
+              "value": "nosniff"
+            },
+            {
+              "key": "x-dns-prefetch-control",
+              "value": "off"
+            },
+            {
+              "key": "x-download-options",
+              "value": "noopen"
+            },
+            {
+              "key": "x-frame-options",
+              "value": "DENY"
+            },
+            {
+              "key": "x-permitted-cross-domain-policies",
+              "value": "none"
+            },
+            {
+              "key": "x-powered-by",
+              "value": "ReqRes.in - Deploy backends in 30 seconds"
+            },
+            {
+              "key": "x-ratelimit-limit",
+              "value": "250"
+            },
+            {
+              "key": "x-ratelimit-remaining",
+              "value": "220"
+            },
+            {
+              "key": "x-ratelimit-reset",
+              "value": "1795219200"
+            },
+            {
+              "key": "x-reqres-docs",
+              "value": "https://reqres.in"
+            },
+            {
+              "key": "x-reqres-message",
+              "value": "This API is powered by ReqRes. Deploy your own backend in 30 seconds!"
+            },
+            {
+              "key": "x-reqres-templates",
+              "value": "https://app.reqres.in/templates"
+            },
+            {
+              "key": "x-reqres-tip",
+              "value": "Create your own backend with persistent data - app.reqres.in/dashboard"
+            },
+            {
+              "key": "x-reqres-upgrade",
+              "value": "https://app.reqres.in/upgrade"
+            },
+            {
+              "key": "x-request-id",
+              "value": "873332e3-5afe-9e0c-7847-80aa1775e569"
+            },
+            {
+              "key": "x-robots-tag",
+              "value": "noindex, nofollow"
+            },
+            {
+              "key": "x-xss-protection",
+              "value": "0"
+            },
+            {
+              "key": "cf-cache-status",
+              "value": "DYNAMIC"
+            },
+            {
+              "key": "content-encoding",
+              "value": "br"
+            },
+            {
+              "key": "cf-ray",
+              "value": "a5d8674059b839b7-SIN"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"job\": \"Backend\",\n  \"updatedAt\": \"2026-11-20T15:14:15.830Z\",\n  \"support\": {\n    \"url\": \"https://reqres.in/go/clerk\",\n    \"text\": \"Your AI coding agent can add authentication and user management to your app with Clerk. Point it to clerk.com/SKILL.md and get building.\",\n    \"sponsored_by\": \"Clerk\"\n  },\n  \"_meta\": {\n    \"powered_by\": \"ReqRes\",\n    \"docs_url\": \"https://reqres.in/docs\",\n    \"upgrade_url\": \"https://app.reqres.in/upgrade\",\n    \"example_url\": \"https://reqres.in/docs#example-app\",\n    \"variant\": \"key_v1\",\n    \"message\": \"You are on the shared demo (no personal key), which has a low daily limit. A free account gives you your own key with 250 requests a day, plus request logs and your own collections.\",\n    \"cta\": {\n      \"label\": \"Get a free key\",\n      \"url\": \"https://app.reqres.in/?utm_source=reqres_api&utm_medium=json&utm_campaign=demo_meta_key\"\n    },\n    \"context\": \"keyless_success\",\n    \"persisted\": false,\n    \"persistence\": \"Demo endpoints echo writes without saving them. For data that persists, create a free project with POST https://reqres.in/api/projects/sandbox (no signup).\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Delete User 2",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code 204\", () => pm.response.to.have.status(204));\r\npm.test(\"Response time < 1000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(1000));\r\npm.test(\"Body kosong\", () => pm.expect(pm.response.text()).to.eql(\"\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/users/{{userId2}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "users",
+            "{{userId2}}"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Delete User 2",
+          "originalRequest": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "https://reqres.in/api/users/270",
+              "protocol": "https",
+              "host": [
+                "reqres",
+                "in"
+              ],
+              "path": [
+                "api",
+                "users",
+                "270"
+              ]
+            }
+          },
+          "_postman_previewlanguage": "text",
+          "header": [
+            {
+              "key": ":status",
+              "value": "204"
+            },
+            {
+              "key": "date",
+              "value": "Fri, 20 Nov 2026 15:14:20 GMT"
+            },
+            {
+              "key": "access-control-allow-origin",
+              "value": "*"
+            },
+            {
+              "key": "access-control-expose-headers",
+              "value": "Retry-After,X-Request-ID,Link,X-Total-Count,RateLimit-Limit,RateLimit-Remaining,RateLimit-Reset,RateLimit-Policy,X-RateLimit-Limit,X-RateLimit-Remaining,X-RateLimit-Reset"
+            },
+            {
+              "key": "cache-control",
+              "value": "no-store"
+            },
+            {
+              "key": "cross-origin-opener-policy",
+              "value": "same-origin"
+            },
+            {
+              "key": "cross-origin-resource-policy",
+              "value": "cross-origin"
+            },
+            {
+              "key": "etag",
+              "value": "W/\"2-vyGp6PvFo4RvsFtPoIWeCReyIC8\""
+            },
+            {
+              "key": "link",
+              "value": "<https://reqres.in/openapi.json>; rel=\"service-desc\", <https://reqres.in/docs>; rel=\"service-doc\""
+            },
+            {
+              "key": "nel",
+              "value": "{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}"
+            },
+            {
+              "key": "origin-agent-cluster",
+              "value": "?1"
+            },
+            {
+              "key": "ratelimit-limit",
+              "value": "20"
+            },
+            {
+              "key": "ratelimit-policy",
+              "value": "20;w=60"
+            },
+            {
+              "key": "ratelimit-remaining",
+              "value": "15"
+            },
+            {
+              "key": "ratelimit-reset",
+              "value": "36"
+            },
+            {
+              "key": "referrer-policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "report-to",
+              "value": "{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=KrkudtD7uLtJUazCp9UA2b9zck%2FfbF%2FQHvuhg45Li6I%3D\\u0026sid=c4c9725f-1ab0-44d8-820f-430df2718e11\\u0026ts=1795187660\"}],\"max_age\":3600}"
+            },
+            {
+              "key": "reporting-endpoints",
+              "value": "heroku-nel=\"https://nel.heroku.com/reports?s=KrkudtD7uLtJUazCp9UA2b9zck%2FfbF%2FQHvuhg45Li6I%3D&sid=c4c9725f-1ab0-44d8-820f-430df2718e11&ts=1795187660\""
+            },
+            {
+              "key": "server",
+              "value": "cloudflare"
+            },
+            {
+              "key": "strict-transport-security",
+              "value": "max-age=31536000; includeSubDomains"
+            },
+            {
+              "key": "via",
+              "value": "1.1 heroku-router"
+            },
+            {
+              "key": "x-content-type-options",
+              "value": "nosniff"
+            },
+            {
+              "key": "x-dns-prefetch-control",
+              "value": "off"
+            },
+            {
+              "key": "x-download-options",
+              "value": "noopen"
+            },
+            {
+              "key": "x-frame-options",
+              "value": "DENY"
+            },
+            {
+              "key": "x-permitted-cross-domain-policies",
+              "value": "none"
+            },
+            {
+              "key": "x-powered-by",
+              "value": "ReqRes.in - Deploy backends in 30 seconds"
+            },
+            {
+              "key": "x-ratelimit-limit",
+              "value": "250"
+            },
+            {
+              "key": "x-ratelimit-remaining",
+              "value": "219"
+            },
+            {
+              "key": "x-ratelimit-reset",
+              "value": "1795219200"
+            },
+            {
+              "key": "x-reqres-docs",
+              "value": "https://reqres.in"
+            },
+            {
+              "key": "x-reqres-message",
+              "value": "This API is powered by ReqRes. Deploy your own backend in 30 seconds!"
+            },
+            {
+              "key": "x-reqres-templates",
+              "value": "https://app.reqres.in/templates"
+            },
+            {
+              "key": "x-reqres-tip",
+              "value": "Need more than /api/users? Build custom collections - app.reqres.in/dashboard"
+            },
+            {
+              "key": "x-reqres-upgrade",
+              "value": "https://app.reqres.in/upgrade"
+            },
+            {
+              "key": "x-request-id",
+              "value": "372de5f2-f849-ab20-d9d9-9e1a6a61fafb"
+            },
+            {
+              "key": "x-robots-tag",
+              "value": "noindex, nofollow"
+            },
+            {
+              "key": "x-xss-protection",
+              "value": "0"
+            },
+            {
+              "key": "cf-cache-status",
+              "value": "DYNAMIC"
+            },
+            {
+              "key": "cf-ray",
+              "value": "a5d8675cbe2c39b7-SIN"
+            }
+          ],
+          "cookie": [],
+          "body": ""
+        }
+      ]
+    },
+    {
+      "name": "Post User 3",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code 201\", () => pm.response.to.have.status(201));\r\npm.test(\"Response time < 1000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(1000));\r\npm.test(\"Body mengandung 'createdAt'\", () => pm.expect(pm.response.text()).to.include(\"createdAt\"));\r\n\r\nconst req = JSON.parse(pm.request.body.raw);\r\nconst res = pm.response.json();\r\npm.test(\"name & job sesuai request\", () => {\r\n  pm.expect(res.name).to.eql(req.name);\r\n  pm.expect(res.job).to.eql(req.job);\r\n});\r\npm.test(\"id tersedia\", () => pm.expect(res.id).to.exist);\r\npm.collectionVariables.set(\"userId1\", res.id); "
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"Nico\",\r\n  \"job\": \"Customer Service\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/users",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "users"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Post User 3",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Nico\",\r\n  \"job\": \"Customer Service\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://reqres.in/api/users",
+              "protocol": "https",
+              "host": [
+                "reqres",
+                "in"
+              ],
+              "path": [
+                "api",
+                "users"
+              ]
+            }
+          },
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": ":status",
+              "value": "201"
+            },
+            {
+              "key": "date",
+              "value": "Fri, 20 Nov 2026 15:14:29 GMT"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "content-length",
+              "value": "1031"
+            },
+            {
+              "key": "access-control-allow-origin",
+              "value": "*"
+            },
+            {
+              "key": "access-control-expose-headers",
+              "value": "Retry-After,X-Request-ID,Link,X-Total-Count,RateLimit-Limit,RateLimit-Remaining,RateLimit-Reset,RateLimit-Policy,X-RateLimit-Limit,X-RateLimit-Remaining,X-RateLimit-Reset"
+            },
+            {
+              "key": "cache-control",
+              "value": "no-store"
+            },
+            {
+              "key": "cross-origin-opener-policy",
+              "value": "same-origin"
+            },
+            {
+              "key": "cross-origin-resource-policy",
+              "value": "cross-origin"
+            },
+            {
+              "key": "etag",
+              "value": "W/\"407-yaSE5NK0Fdy94boz4XgPTxIcV74\""
+            },
+            {
+              "key": "link",
+              "value": "<https://reqres.in/openapi.json>; rel=\"service-desc\", <https://reqres.in/docs>; rel=\"service-doc\""
+            },
+            {
+              "key": "nel",
+              "value": "{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}"
+            },
+            {
+              "key": "origin-agent-cluster",
+              "value": "?1"
+            },
+            {
+              "key": "ratelimit-limit",
+              "value": "20"
+            },
+            {
+              "key": "ratelimit-policy",
+              "value": "20;w=60"
+            },
+            {
+              "key": "ratelimit-remaining",
+              "value": "14"
+            },
+            {
+              "key": "ratelimit-reset",
+              "value": "27"
+            },
+            {
+              "key": "referrer-policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "report-to",
+              "value": "{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=%2BEmDATHJCGLNEwGwzoEJkGORBsPzCTT9l5p1PCI859g%3D\\u0026sid=c4c9725f-1ab0-44d8-820f-430df2718e11\\u0026ts=1795187669\"}],\"max_age\":3600}"
+            },
+            {
+              "key": "reporting-endpoints",
+              "value": "heroku-nel=\"https://nel.heroku.com/reports?s=%2BEmDATHJCGLNEwGwzoEJkGORBsPzCTT9l5p1PCI859g%3D&sid=c4c9725f-1ab0-44d8-820f-430df2718e11&ts=1795187669\""
+            },
+            {
+              "key": "server",
+              "value": "cloudflare"
+            },
+            {
+              "key": "strict-transport-security",
+              "value": "max-age=31536000; includeSubDomains"
+            },
+            {
+              "key": "via",
+              "value": "1.1 heroku-router"
+            },
+            {
+              "key": "x-content-type-options",
+              "value": "nosniff"
+            },
+            {
+              "key": "x-dns-prefetch-control",
+              "value": "off"
+            },
+            {
+              "key": "x-download-options",
+              "value": "noopen"
+            },
+            {
+              "key": "x-frame-options",
+              "value": "DENY"
+            },
+            {
+              "key": "x-permitted-cross-domain-policies",
+              "value": "none"
+            },
+            {
+              "key": "x-powered-by",
+              "value": "ReqRes.in - Deploy backends in 30 seconds"
+            },
+            {
+              "key": "x-ratelimit-limit",
+              "value": "250"
+            },
+            {
+              "key": "x-ratelimit-remaining",
+              "value": "218"
+            },
+            {
+              "key": "x-ratelimit-reset",
+              "value": "1795219200"
+            },
+            {
+              "key": "x-reqres-docs",
+              "value": "https://reqres.in"
+            },
+            {
+              "key": "x-reqres-message",
+              "value": "This API is powered by ReqRes. Deploy your own backend in 30 seconds!"
+            },
+            {
+              "key": "x-reqres-templates",
+              "value": "https://app.reqres.in/templates"
+            },
+            {
+              "key": "x-reqres-tip",
+              "value": "Generate a complete backend from a description - app.reqres.in/dashboard"
+            },
+            {
+              "key": "x-reqres-upgrade",
+              "value": "https://app.reqres.in/upgrade"
+            },
+            {
+              "key": "x-request-id",
+              "value": "0d17e136-ed28-ae5a-0d0a-3b656fc0094c"
+            },
+            {
+              "key": "x-robots-tag",
+              "value": "noindex, nofollow"
+            },
+            {
+              "key": "x-xss-protection",
+              "value": "0"
+            },
+            {
+              "key": "cf-cache-status",
+              "value": "DYNAMIC"
+            },
+            {
+              "key": "cf-ray",
+              "value": "a5d86793aa6339b7-SIN"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"name\": \"Nico\",\n  \"job\": \"Customer Service\",\n  \"id\": \"157\",\n  \"createdAt\": \"2026-11-20T15:14:29.156Z\",\n  \"support\": {\n    \"url\": \"https://reqres.in/go/clerk\",\n    \"text\": \"Your AI coding agent can add authentication and user management to your app with Clerk. Point it to clerk.com/SKILL.md and get building.\",\n    \"sponsored_by\": \"Clerk\"\n  },\n  \"_meta\": {\n    \"powered_by\": \"ReqRes\",\n    \"docs_url\": \"https://reqres.in/docs\",\n    \"upgrade_url\": \"https://app.reqres.in/upgrade\",\n    \"example_url\": \"https://reqres.in/docs#example-app\",\n    \"variant\": \"key_v1\",\n    \"message\": \"You are on the shared demo (no personal key), which has a low daily limit. A free account gives you your own key with 250 requests a day, plus request logs and your own collections.\",\n    \"cta\": {\n      \"label\": \"Get a free key\",\n      \"url\": \"https://app.reqres.in/?utm_source=reqres_api&utm_medium=json&utm_campaign=demo_meta_key\"\n    },\n    \"context\": \"keyless_success\",\n    \"persisted\": false,\n    \"persistence\": \"Demo endpoints echo writes without saving them. For data that persists, create a free project with POST https://reqres.in/api/projects/sandbox (no signup).\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Delete User 3",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code 204\", () => pm.response.to.have.status(204));\r\npm.test(\"Response time < 1000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(1000));\r\npm.test(\"Body kosong\", () => pm.expect(pm.response.text()).to.eql(\"\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/users/{{userId3}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "users",
+            "{{userId3}}"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Delete User 3",
+          "originalRequest": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "https://reqres.in/api/users/520",
+              "protocol": "https",
+              "host": [
+                "reqres",
+                "in"
+              ],
+              "path": [
+                "api",
+                "users",
+                "520"
+              ]
+            }
+          },
+          "_postman_previewlanguage": "text",
+          "header": [
+            {
+              "key": ":status",
+              "value": "204"
+            },
+            {
+              "key": "date",
+              "value": "Fri, 20 Nov 2026 15:14:33 GMT"
+            },
+            {
+              "key": "access-control-allow-origin",
+              "value": "*"
+            },
+            {
+              "key": "access-control-expose-headers",
+              "value": "Retry-After,X-Request-ID,Link,X-Total-Count,RateLimit-Limit,RateLimit-Remaining,RateLimit-Reset,RateLimit-Policy,X-RateLimit-Limit,X-RateLimit-Remaining,X-RateLimit-Reset"
+            },
+            {
+              "key": "cache-control",
+              "value": "no-store"
+            },
+            {
+              "key": "cross-origin-opener-policy",
+              "value": "same-origin"
+            },
+            {
+              "key": "cross-origin-resource-policy",
+              "value": "cross-origin"
+            },
+            {
+              "key": "etag",
+              "value": "W/\"2-vyGp6PvFo4RvsFtPoIWeCReyIC8\""
+            },
+            {
+              "key": "link",
+              "value": "<https://reqres.in/openapi.json>; rel=\"service-desc\", <https://reqres.in/docs>; rel=\"service-doc\""
+            },
+            {
+              "key": "nel",
+              "value": "{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}"
+            },
+            {
+              "key": "origin-agent-cluster",
+              "value": "?1"
+            },
+            {
+              "key": "ratelimit-limit",
+              "value": "20"
+            },
+            {
+              "key": "ratelimit-policy",
+              "value": "20;w=60"
+            },
+            {
+              "key": "ratelimit-remaining",
+              "value": "13"
+            },
+            {
+              "key": "ratelimit-reset",
+              "value": "23"
+            },
+            {
+              "key": "referrer-policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "report-to",
+              "value": "{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=ykFpFUhLsTMgKxmPuR5R5GxtxRSVD7FbOetdqpuje8I%3D\\u0026sid=c4c9725f-1ab0-44d8-820f-430df2718e11\\u0026ts=1795187673\"}],\"max_age\":3600}"
+            },
+            {
+              "key": "reporting-endpoints",
+              "value": "heroku-nel=\"https://nel.heroku.com/reports?s=ykFpFUhLsTMgKxmPuR5R5GxtxRSVD7FbOetdqpuje8I%3D&sid=c4c9725f-1ab0-44d8-820f-430df2718e11&ts=1795187673\""
+            },
+            {
+              "key": "server",
+              "value": "cloudflare"
+            },
+            {
+              "key": "strict-transport-security",
+              "value": "max-age=31536000; includeSubDomains"
+            },
+            {
+              "key": "via",
+              "value": "1.1 heroku-router"
+            },
+            {
+              "key": "x-content-type-options",
+              "value": "nosniff"
+            },
+            {
+              "key": "x-dns-prefetch-control",
+              "value": "off"
+            },
+            {
+              "key": "x-download-options",
+              "value": "noopen"
+            },
+            {
+              "key": "x-frame-options",
+              "value": "DENY"
+            },
+            {
+              "key": "x-permitted-cross-domain-policies",
+              "value": "none"
+            },
+            {
+              "key": "x-powered-by",
+              "value": "ReqRes.in - Deploy backends in 30 seconds"
+            },
+            {
+              "key": "x-ratelimit-limit",
+              "value": "250"
+            },
+            {
+              "key": "x-ratelimit-remaining",
+              "value": "217"
+            },
+            {
+              "key": "x-ratelimit-reset",
+              "value": "1795219200"
+            },
+            {
+              "key": "x-reqres-docs",
+              "value": "https://reqres.in"
+            },
+            {
+              "key": "x-reqres-message",
+              "value": "This API is powered by ReqRes. Deploy your own backend in 30 seconds!"
+            },
+            {
+              "key": "x-reqres-templates",
+              "value": "https://app.reqres.in/templates"
+            },
+            {
+              "key": "x-reqres-tip",
+              "value": "Need more than /api/users? Build custom collections - app.reqres.in/dashboard"
+            },
+            {
+              "key": "x-reqres-upgrade",
+              "value": "https://app.reqres.in/upgrade"
+            },
+            {
+              "key": "x-request-id",
+              "value": "511f879f-1546-4e51-8479-cc86049937c8"
+            },
+            {
+              "key": "x-robots-tag",
+              "value": "noindex, nofollow"
+            },
+            {
+              "key": "x-xss-protection",
+              "value": "0"
+            },
+            {
+              "key": "cf-cache-status",
+              "value": "DYNAMIC"
+            },
+            {
+              "key": "cf-ray",
+              "value": "a5d867aefc6139b7-SIN"
+            }
+          ],
+          "cookie": [],
+          "body": ""
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "userId1",
+      "value": ""
+    },
+    {
+      "key": "baseUrl",
+      "value": ""
+    },
+    {
+      "key": "userId",
+      "value": ""
+    },
+    {
+      "key": "userId2",
+      "value": ""
+    },
+    {
+      "key": "userId3",
+      "value": ""
+    }
+  ]
+}
