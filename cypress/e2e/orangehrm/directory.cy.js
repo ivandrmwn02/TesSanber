@@ -52,7 +52,7 @@ describe('Fitur Directory', () => {
     directoryAssertion.verifyDropdownBerisi(directoryData.textNoRecords)
   })
 
-  it('TC-DIR-07 - Tombol Reset mengosongkan filter', () => {
+  it('TC-DIR-06 - Tombol Reset mengosongkan filter', () => {
     directoryAction.inputEmployeeName(directoryData.namaKaryawan)
     cy.wait('@getHints').its('response.statusCode').should('eq', 200)
     directoryAction.pilihNamaDariDropdown(directoryData.namaKaryawan)
@@ -65,7 +65,7 @@ describe('Fitur Directory', () => {
     directoryAssertion.verifyRecordsFound(directoryData.textRecords)
   })
 
-  it('TC-DIR-08 - Filter berdasarkan Job Title', () => {
+  it('TC-DIR-07 - Filter berdasarkan Job Title', () => {
     directoryAction.pilihJobTitle(directoryData.jobTitle)
     directoryAction.clickSearch()
 
@@ -74,7 +74,7 @@ describe('Fitur Directory', () => {
     directoryAssertion.verifyKartuBerisi(directoryData.jobTitle)
   })
 
-  it('TC-DIR-11 - Filter berdasarkan Location', () => {
+  it('TC-DIR-08 -Filter berdasarkan Location', () => {
     directoryAction.pilihLocation(directoryData.location)
     directoryAction.clickSearch()
 

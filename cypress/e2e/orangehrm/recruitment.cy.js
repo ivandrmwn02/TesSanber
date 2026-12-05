@@ -22,7 +22,7 @@ describe('Fitur Recruitment', () => {
     cy.wait('@getCandidates').its('response.statusCode').should('eq', 200)
   })
 
-  it('TC-REC-001 - Membuka menu Recruitment', () => {
+  it('TC-REC-01 - Membuka menu Recruitment', () => {
     cy.wait('@getJobTitles').its('response.statusCode').should('eq', 200)
     cy.wait('@getVacancies').its('response.statusCode').should('eq', 200)
 
@@ -35,7 +35,7 @@ describe('Fitur Recruitment', () => {
     recruitmentAssertion.verifyRecordsFound(recruitmentData.textRecords)
   })
 
-  it('TC-REC-002 - Filter berdasarkan Job Title', () => {
+  it('TC-REC-02 - Filter berdasarkan Job Title', () => {
     cy.wait('@getJobTitles').its('response.statusCode').should('eq', 200)
     recruitmentAction.pilihJobTitle(recruitmentData.jobTitle)
     recruitmentAction.clickSearch()
@@ -45,14 +45,14 @@ describe('Fitur Recruitment', () => {
     recruitmentAssertion.verifyRecordsFound(recruitmentData.textRecords)
   })
 
-  it('TC-REC-003 - Dropdown Job Title menampilkan daftar', () => {
+  it('TC-REC-03 - Dropdown Job Title menampilkan daftar', () => {
     cy.wait('@getJobTitles').its('response.statusCode').should('eq', 200)
     recruitmentAction.clickJobTitleDropdown()
 
     recruitmentAssertion.verifyDropdownAdaIsinya()
   })
 
-  it('TC-REC-005 - Dropdown Status menampilkan daftar status', () => {
+  it('TC-REC-04 - Dropdown Status menampilkan daftar status', () => {
     cy.wait('@getStatuses').its('response.statusCode').should('eq', 200)
     recruitmentAction.clickStatusDropdown()
 
@@ -61,7 +61,7 @@ describe('Fitur Recruitment', () => {
     })
   })
 
-  it('TC-REC-007 - Mencari Candidate Name valid lewat autocomplete', () => {
+  it('TC-REC-05 - Mencari Candidate Name valid lewat autocomplete', () => {
     recruitmentAction.inputCandidateName(recruitmentData.namaKandidat)
     cy.wait('@getCandidateHints').its('response.statusCode').should('eq', 200)
     recruitmentAction.pilihNamaDariDropdown(recruitmentData.namaKandidat)
@@ -71,7 +71,7 @@ describe('Fitur Recruitment', () => {
     recruitmentAssertion.verifyTabelBerisi(recruitmentData.namaKandidat)
   })
 
-  it('TC-REC-008 - Candidate Name tidak valid tanpa memilih dropdown', () => {
+  it('TC-REC-06 - Candidate Name tidak valid tanpa memilih dropdown', () => {
     recruitmentAction.inputCandidateName(recruitmentData.namaKandidatSalah)
     cy.wait('@getCandidateHints').its('response.statusCode').should('eq', 200)
     recruitmentAction.clickSearch()
@@ -79,7 +79,7 @@ describe('Fitur Recruitment', () => {
     recruitmentAssertion.verifyPesanInvalid(recruitmentData.pesanInvalid)
   })
 
-  it('TC-REC-009 - Klik ikon mata membuka detail kandidat', () => {
+  it('TC-REC-07 - Klik ikon mata membuka detail kandidat', () => {
     interceptDetailKandidat()
     recruitmentAction.clickIkonMata()
 
@@ -87,7 +87,7 @@ describe('Fitur Recruitment', () => {
     recruitmentAssertion.verifyHalamanDetailKandidat(recruitmentData.urlDetailKandidat)
   })
 
-  it('TC-REC-011 - Klik ikon sampah lalu batal (No, Cancel)', () => {
+  it('TC-REC-08 - Klik ikon sampah lalu batal (No, Cancel)', () => {
     recruitmentAction.clickIkonSampah()
     recruitmentAssertion.verifyPopupHapusTampil(recruitmentData.judulPopupHapus)
 
