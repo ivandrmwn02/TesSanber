@@ -7,10 +7,10 @@ const directoryData = {
   labelJobTitle: 'Job Title',
   labelLocation: 'Location',
 
-  namaKaryawan: 'Ranga',
+  namaKaryawan: 'Peter',
   namaTidakAda: 'Ivand',
   karakterSpesial: '@#!$!#',
-  jobTitle: 'Account Assistant',
+  jobTitle: 'HR Manager',
   location: 'Canadian Regional HQ',
 
   paramJobTitle: 'jobTitleId',
